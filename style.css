@@ -71,6 +71,8 @@ svg.inline-symbol{display:inline-block;width:1em;height:1em;vertical-align:-.125
 .tape-bridge{background:linear-gradient(#0e100c,#4c4e41,#0e100c)}
 .event-dot{fill:var(--ink)}
 .calendar-event:hover .event-ring,.calendar-event:focus .event-ring,.calendar-event[aria-pressed=true] .event-ring{fill:#20211c12;stroke:var(--ink)}
+.event-cancelled{fill:none;stroke:#b01724;stroke-width:2.8;stroke-linecap:round;pointer-events:none}
+.show-card .show-cancelled{color:#b01724;font-weight:bold;text-transform:uppercase}
 @media(orientation:portrait){.backdrop{background-image:url('./videobg/portrait.jpg')}}
 @media(min-width:1000px){.masthead{margin-top:42px}.intro{padding-bottom:70px}.section{margin-bottom:78px}}
 @media(max-width:540px){html{scroll-padding-top:125px}.content{padding:0 18px}.masthead{height:240px;margin-top:22px}.masthead h1{width:100vw}.intro{padding-bottom:38px}.intro .eyebrow{font-size:9px;letter-spacing:2px}.intro>p:nth-child(2){font-size:12px}.paper{padding:22px 20px}.section-heading{gap:10px}.section-number{font-size:10px}.stamp{font-size:9px;padding:5px}.cassette{padding:15px 16px 30px;margin-top:26px}.cassette-label{padding:7px 9px}.cassette-spec{font-size:6px}.cassette-foot{height:23px}.reel{border-width:3px}.transport{gap:9px}.download{margin-left:6px}.player-topline{font-size:8px;letter-spacing:.4px}.coyote{width:54vw;bottom:-10px;right:-40px}.social-link{padding:19px 20px}.calendars{grid-template-columns:1fr}.month{max-width:340px;width:100%;margin:auto}.section{margin-bottom:48px}.show-card dl{grid-template-columns:1fr;gap:0}.show-card dd{margin-bottom:7px}}

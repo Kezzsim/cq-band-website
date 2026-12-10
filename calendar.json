@@ -4,7 +4,8 @@
             "title": "Monthly Katie's of Smithtown performance",
             "date": "2026-12-09",
             "time": "9:00 PM EST",
-            "location": "40.8557006,-73.2022971"
+            "location": "40.8557006,-73.2022971",
+            "cancelled": true
         }
     ]
 }

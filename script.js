@@ -323,7 +323,7 @@ async function setupCalendar() {
         title.textContent = event.title || 'Carrion Queen live';
         const list = document.createElement('dl');
         Object.entries(event).forEach(([key, value]) => {
-          if (['title', 'date', 'time'].includes(key) || (key === 'location' && coordinates(value)) || value == null || value === '') return;
+          if (['title', 'date', 'time', 'cancelled'].includes(key) || (key === 'location' && coordinates(value)) || value == null || value === '') return;
           const term = document.createElement('dt');
           term.textContent = key.replace(/[_-]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
           const description = document.createElement('dd');
@@ -334,7 +334,14 @@ async function setupCalendar() {
           } else description.textContent = detailValue(value);
           list.append(term, description);
         });
-        card.append(when, title, list);
+        card.append(when, title);
+        if (event.cancelled === true) {
+          const status = document.createElement('p');
+          status.className = 'show-cancelled';
+          status.textContent = 'Cancelled';
+          card.append(status);
+        }
+        card.append(list);
         details.append(card);
       });
       const mapped = onDate.filter((event) => coordinates(event.location));
@@ -369,9 +376,16 @@ async function setupCalendar() {
         const date = `${month}-${String(day).padStart(2, '0')}`;
         const shows = monthEvents.filter((event) => event.date === date);
         if (shows.length) {
-          const label = `${localDate(date).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}: ${shows.map((event) => event.title).join('; ')}`;
+          const showLabels = shows.map((event) => `${event.title || 'Carrion Queen live'}${event.cancelled === true ? ' (cancelled)' : ''}`);
+          const label = `${localDate(date).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}: ${showLabels.join('; ')}`;
           const group = svgElement('g', { class: 'calendar-event', role: 'button', tabindex: '0', 'aria-label': label, 'aria-pressed': 'false', 'data-date': date });
-          group.append(svgElement('title', {}, label), svgElement('rect', { x: x - 19, y: y - 18, width: 38, height: 37, class: 'event-ring', rx: 2 }), svgElement('text', { x, y, 'text-anchor': 'middle' }, day), svgElement('circle', { cx: x, cy: y + 9, r: 3, class: 'event-dot' }));
+          group.append(svgElement('title', {}, label), svgElement('rect', { x: x - 19, y: y - 18, width: 38, height: 37, class: 'event-ring', rx: 2 }), svgElement('text', { x, y, 'text-anchor': 'middle' }, day));
+          if (shows.some((event) => event.cancelled !== true)) {
+            group.append(svgElement('circle', { cx: x, cy: y + 9, r: 3, class: 'event-dot' }));
+          }
+          if (shows.some((event) => event.cancelled === true)) {
+            group.append(svgElement('path', { d: 'M-10 -12 Q-1 -6 10 3 M9 -13 Q2 -6 -10 4', transform: `translate(${x} ${y})`, class: 'event-cancelled', 'aria-hidden': 'true' }));
+          }
           group.addEventListener('click', () => selectDate(date));
           group.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') selectDate(date); });
           group.addEventListener('focus', () => selectDate(date));

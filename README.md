@@ -41,6 +41,7 @@ Edit `calendar.json`:
       "time": "6:00 PM EST",
       "location": "40.8557006,-73.2022971",
       "venue": "Katie's of Smithtown",
+      "cancelled": true,
       "doors": "5:30 PM",
       "tickets": "https://example.com/tickets",
       "notes": "Bring your friends."
@@ -52,6 +53,10 @@ Edit `calendar.json`:
 Dates are local `YYYY-MM-DD` values. Only today and future dates appear; only
 months with shows are rendered. An empty events array hides the entire shows
 section. Hover, tap, or keyboard-focus a marked date to view all its shows.
+Set `"cancelled": true` on a show to put a red X over its date and display
+“Cancelled” in its details. Omit the field or set it to `false` for a scheduled
+show. A date with both cancelled and scheduled shows displays both the X and
+the usual show dot.
 Additional keys are automatically rendered as detail text (HTTP/HTTPS URLs
 become links). `location` is an optional `latitude,longitude` pair used only by
 the map; coordinates are omitted from visible event details. Text locations
