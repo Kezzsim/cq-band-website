@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = 'cq-v17';
+const VERSION = 'cq-v19';
 const SHELL = `${VERSION}-shell`;
 const DATA = `${VERSION}-data`;
 const APP_ROOT = new URL('./', self.location.href);
