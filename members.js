@@ -83,6 +83,19 @@ export async function setupMembers() {
     next();
   }
 
+  // A reused <img> can keep painting the previous member while its new src loads.
+  // Keep each portrait alive for repeat visits, even with HTTP caching disabled.
+  const template = $('#member-front');
+  const portraits = members.map((member, index) => {
+    const image = template.cloneNode(false);
+    image.alt = `${member.Name} — ${member.Species || 'Carrion Queen member'} portrait`;
+    image.fetchPriority = index === 0 ? 'auto' : 'low';
+    image.classList.add('member-image-loading');
+    image.onload = () => image.classList.remove('member-image-loading');
+    setCardImage(image, [member.card_front, member.card_back_still]);
+    return image;
+  });
+
   function preview(button, member) {
     const image = button.querySelector('img');
     const still = motion.matches || navigator.connection?.saveData || document.hidden || !inView;
@@ -100,8 +113,9 @@ export async function setupMembers() {
     if (animate) tossSigns();
     current = wrap(index);
     const member = members[current];
-    setCardImage($('#member-front'), [member.card_front, member.card_back_still]);
-    $('#member-front').alt = `${member.Name} — ${member.Species || 'Carrion Queen member'} portrait`;
+    const portrait = portraits[current];
+    portrait.fetchPriority = 'auto';
+    $('.member-portrait').replaceChildren(portrait);
     $('.member-active').setAttribute('aria-label', `${current + 1} of ${members.length}: ${member.Name}`);
     $('#member-counter').textContent = `${String(current + 1).padStart(2, '0')} / ${String(members.length).padStart(2, '0')}`;
     $('#member-name').textContent = member.Name;
